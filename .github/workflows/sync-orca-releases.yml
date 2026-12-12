@@ -1,0 +1,59 @@
+name: Sync Orca releases
+
+# Mirrors the Linux (deb) + Windows x86-64 binaries from stablyai/orca
+# releases into this repo, one orphan-commit tag per version
+# (e.g. v1.4.306 contains only that version's files, split into 90 MiB parts).
+# The main branch only holds this workflow, the sync script and the README.
+
+on:
+  schedule:
+    # Every 6 hours (UTC). Upstream sometimes ships 2-3 stable releases a day;
+    # each run syncs every stable release newer than the newest local tag.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: "Specific upstream tags to sync, comma-separated (e.g. v1.4.306). Empty = automatic."
+        required: false
+        default: ""
+      backfill_count:
+        description: "When no version tags exist yet, sync this many latest stable releases."
+        required: false
+        default: "2"
+      keep_latest:
+        description: "Keep only this many newest version tags, deleting older ones. 0 = keep all (~425 MB per version; upstream ships 2-3/day)."
+        required: false
+        default: "2"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-orca-releases.yml"
+      - ".github/scripts/sync_orca.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-orca-releases
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Sync missing Orca releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAIN_BRANCH: ${{ github.event.repository.default_branch }}
+          INPUT_TAGS: ${{ inputs.tags }}
+          INPUT_BACKFILL: ${{ inputs.backfill_count || '2' }}
+          # Scheduled/push runs have no inputs, so fall back to the
+          # retention default chosen for this repo: keep latest 2 versions.
+          INPUT_KEEP_LATEST: ${{ inputs.keep_latest || '2' }}
+        run: python3 .github/scripts/sync_orca.py
