@@ -1,0 +1,2 @@
+6c0e41ce0da1df644b36fe18aa942cfec2dd4a52d94d1834b20c93400f540f32  orca-ide_1.4.314_amd64.deb
+243381ab3caa115ebe28a5279788dcb6c6e1b0093a29f5248bd1aa09f97fec9a  orca-windows-setup.exe

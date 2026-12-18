@@ -1,0 +1,28 @@
+{
+  "version": "v1.4.314",
+  "source": "https://github.com/stablyai/orca/releases/tag/v1.4.314",
+  "published_at": "2026-12-18T14:55:40Z",
+  "chunk_bytes": 94371840,
+  "files": [
+    {
+      "name": "orca-ide_1.4.314_amd64.deb",
+      "size": 211546000,
+      "sha256": "6c0e41ce0da1df644b36fe18aa942cfec2dd4a52d94d1834b20c93400f540f32",
+      "parts": [
+        "orca-ide_1.4.314_amd64.deb.part001",
+        "orca-ide_1.4.314_amd64.deb.part002",
+        "orca-ide_1.4.314_amd64.deb.part003"
+      ]
+    },
+    {
+      "name": "orca-windows-setup.exe",
+      "size": 223105416,
+      "sha256": "243381ab3caa115ebe28a5279788dcb6c6e1b0093a29f5248bd1aa09f97fec9a",
+      "parts": [
+        "orca-windows-setup.exe.part001",
+        "orca-windows-setup.exe.part002",
+        "orca-windows-setup.exe.part003"
+      ]
+    }
+  ]
+}
